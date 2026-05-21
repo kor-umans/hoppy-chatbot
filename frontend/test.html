@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>API Test</h1>
+<button onclick="test()">Test API</button>
+<div id="result"></div>
+
+<script>
+async function test() {
+  try {
+    const res = await fetch('http://localhost:5000/api/health');
+    const data = await res.json();
+    document.getElementById('result').innerText = JSON.stringify(data);
+  } catch (err) {
+    document.getElementById('result').innerText = 'ERROR: ' + err.message;
+  }
+}
+</script>
+</body>
+</html>
